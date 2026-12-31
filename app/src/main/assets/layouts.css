@@ -1,0 +1,154 @@
+/* The menu and the places it can go, chosen by data-layout on <html>:
+   top (the default), sidebar, taskbar or dock. Also the graph's controls. */
+#menu{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1150px;margin:0 auto;padding:20px 20px 0}
+[data-theme="list"] #menu{max-width:760px}
+#menu .brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0}
+#menu .brand img{width:30px;height:30px;flex:none}
+#menu h1{margin:0;white-space:nowrap;overflow:hidden}
+#menu .item{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#menu svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#menu .cur span,#menu .extra,#menu .pin,#menu .tray{display:none}
+:is([data-layout="sidebar"],[data-layout="taskbar"],[data-layout="dock"]) #menu .extra{display:inline-flex}
+#menu .item[aria-current="page"]{border-color:var(--accent)}
+
+/* ---------- sidebar: a rail that slides open ---------- */
+[data-layout="sidebar"] body{padding-left:68px;transition:padding-left .25s ease}
+[data-layout="sidebar"] #menu{position:fixed;z-index:20;inset:0 auto 0 0;width:68px;max-width:none;margin:0;padding:14px 10px;
+  flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;overflow:hidden auto;background:var(--card);
+  border-right:1px solid var(--line);transition:width .25s ease,box-shadow .25s ease;animation:slide-in .3s ease}
+[data-layout="sidebar"] #menu .brand{flex:none;margin:0 0 10px;padding:0 7px;min-height:34px}
+[data-layout="sidebar"] #menu h1{font-size:19px}
+[data-layout="sidebar"] #menu .item{display:flex}
+[data-layout="sidebar"] #menu :is(.item,.pin){position:relative;flex:none;align-items:center;gap:15px;min-height:42px;
+  padding:0 13px;text-align:left;white-space:nowrap;border-color:transparent;background:transparent;box-shadow:none}
+[data-layout="sidebar"] #menu :is(.item,.pin):hover:not(:disabled){background:var(--hover)}
+[data-layout="sidebar"] #menu svg{width:20px;height:20px;transition:transform .25s ease}
+[data-layout="sidebar"] #menu .item.cur{display:flex;gap:9px;padding:0}
+[data-layout="sidebar"] #menu .cur select{width:46px;flex:none;padding:5px 2px 5px 8px}
+[data-layout="sidebar"] #menu .cur span{display:inline}
+[data-layout="sidebar"] #menu :is(.item span,.pin span,h1){opacity:0;transform:translateX(-10px);transition:opacity .18s ease,transform .25s ease}
+[data-layout="sidebar"] #menu .item::before{content:"";position:absolute;left:0;top:50%;width:4px;height:0;border-radius:3px;
+  background:var(--accent);transform:translateY(-50%);transition:height .2s ease}
+[data-layout="sidebar"] #menu .item[aria-current="page"]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+[data-layout="sidebar"] #menu .item[aria-current="page"]::before{height:60%}
+@media (hover:hover){
+  [data-layout="sidebar"] #menu:is(:hover,:has(:focus-visible)){width:216px;box-shadow:8px 0 24px #0003}
+  [data-layout="sidebar"] #menu:is(:hover,:has(:focus-visible)) :is(.item span,.pin span,h1){opacity:1;transform:none}
+}
+@media (max-width:700px){ /* a slimmer rail, opened and shut with its button */
+  [data-layout="sidebar"] body{padding-left:56px}
+  [data-layout="sidebar"] #menu{width:56px;padding:14px 5px}
+  [data-layout="sidebar"] #menu .pin{display:flex;margin-top:auto}
+  [data-layout="sidebar"][data-open] #menu{width:216px;box-shadow:8px 0 24px #0003}
+  [data-layout="sidebar"][data-open] #menu :is(.item span,.pin span,h1){opacity:1;transform:none}
+  [data-layout="sidebar"][data-open] #menu .pin svg{transform:rotate(180deg)}
+}
+@media (min-width:701px){
+  [data-layout="sidebar"] #menu .pin{display:flex;margin-top:auto}
+  [data-layout="sidebar"][data-pinned] body{padding-left:216px}
+  [data-layout="sidebar"][data-pinned] #menu{width:216px;box-shadow:none}
+  [data-layout="sidebar"][data-pinned] #menu :is(.item span,.pin span,h1){opacity:1;transform:none}
+  [data-layout="sidebar"][data-pinned] #menu .pin svg{transform:rotate(180deg)}
+}
+
+/* ---------- taskbar: along the bottom, with the totals at the end ---------- */
+[data-layout="taskbar"] body{padding-bottom:66px}
+[data-layout="taskbar"] #menu{position:fixed;z-index:20;inset:auto 0 0 0;height:62px;max-width:none;margin:0;padding:4px 14px;
+  flex-wrap:nowrap;justify-content:center;gap:4px;background:var(--card);border-top:1px solid var(--line);animation:slide-up .3s ease}
+[data-layout="taskbar"] #menu .brand{flex:1 1 0;margin:0}
+[data-layout="taskbar"] #menu h1{font-size:17px}
+[data-layout="taskbar"] #menu .item{position:relative;flex-direction:column;justify-content:center;gap:3px;min-width:62px;height:52px;
+  padding:2px 6px;font-size:11px;line-height:1.2;border-color:transparent;background:transparent;box-shadow:none}
+[data-layout="taskbar"] #menu .item:hover:not(:disabled){background:var(--hover)}
+[data-layout="taskbar"] #menu svg{width:20px;height:20px}
+[data-layout="taskbar"] #menu .cur span{display:inline}
+[data-layout="taskbar"] #menu .cur select{height:23px;padding:0 2px;font-size:13px}
+[data-layout="taskbar"] #menu .item::after{content:"";position:absolute;bottom:0;left:50%;width:0;height:3px;border-radius:3px;
+  background:var(--accent);transform:translateX(-50%);transition:width .2s ease}
+[data-layout="taskbar"] #menu .item:hover:not(:disabled)::after{width:12px}
+[data-layout="taskbar"] #menu .item[aria-current="page"]::after{width:26px}
+[data-layout="taskbar"] #menu .tray{display:grid;flex:1 1 0;justify-items:end;font-size:12px;line-height:1.5;color:var(--muted);white-space:nowrap}
+[data-layout="taskbar"] #menu .tray b{color:var(--text);font-variant-numeric:tabular-nums}
+@media (max-width:940px){[data-layout="taskbar"] #menu :is(.brand,.tray){display:none}}
+@media (max-width:620px){
+  [data-layout="taskbar"] #menu{padding:4px;gap:0}
+  [data-layout="taskbar"] #menu .item{flex:1;min-width:0;padding:0}
+  [data-layout="taskbar"] #menu .item span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  [data-layout="taskbar"] #menu .cur select{width:100%;max-width:40px;height:32px}
+}
+
+/* ---------- dock: floating icons that grow under the pointer ---------- */
+[data-layout="dock"] body{padding-bottom:96px}
+[data-layout="dock"] #menu{position:fixed;z-index:20;left:0;right:0;bottom:12px;width:fit-content;max-width:calc(100% - 12px);margin:0 auto;
+  padding:8px;flex-wrap:nowrap;align-items:flex-end;gap:6px;border:1px solid var(--line);border-radius:22px;
+  background:color-mix(in srgb,var(--card) 94%,transparent);box-shadow:0 10px 30px #0004;animation:slide-up .3s ease}
+[data-layout="dock"] #menu .brand{display:none}
+[data-layout="dock"] #menu .item{position:relative;display:inline-flex;justify-content:center;width:46px;height:46px;padding:0;
+  border-radius:14px;transform-origin:50% 100%;transition:transform .15s ease}
+[data-layout="dock"] #menu svg{width:22px;height:22px}
+[data-layout="dock"] #menu .cur select{width:100%;height:100%;padding:0 4px;border-radius:14px;text-align:center}
+[data-layout="dock"] #menu .item span{display:block;position:absolute;bottom:calc(100% + 9px);left:50%;translate:-50% 0;padding:3px 9px;
+  border-radius:6px;background:var(--text);color:var(--bg);font-size:12px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .12s}
+@media (hover:hover){
+  [data-layout="dock"] #menu .item:is(:hover,:focus-visible,:has(:focus-visible)) span{opacity:1}
+  [data-layout="dock"] #menu .item:hover{transform:translateY(-5px) scale(1.22)}
+  [data-layout="dock"] #menu .item:has(+ .item:hover),[data-layout="dock"] #menu .item:hover + .item{transform:translateY(-2px) scale(1.09)}
+}
+@media (hover:none){ /* under a finger, the icon being pressed grows */
+  [data-layout="dock"] #menu .item:active{transform:translateY(-5px) scale(1.22)}
+  [data-layout="dock"] #menu .item:active span{opacity:1}
+}
+@media (max-width:560px){
+  [data-layout="dock"] #menu{gap:2px;padding:5px;border-radius:16px}
+  [data-layout="dock"] #menu .item{width:34px;height:40px;border-radius:10px}
+  [data-layout="dock"] #menu .cur select{border-radius:10px;padding:0}
+}
+
+/* ---------- theme touches ---------- */
+[data-theme="blocks"]:not([data-layout="top"]) #menu{border:4px solid;border-radius:0;border-color:#a98a60 #2f2114 #2f2114 #a98a60;
+  background:var(--card)}
+[data-theme="blocks"] #menu .item,[data-theme="blocks"] #menu .cur select{border-radius:0}
+[data-theme="blocks"][data-layout="dock"] #menu .item{background:#3d2e1e;border:3px solid;border-color:#1a120a #a1825a #a1825a #1a120a}
+[data-theme="blocks"] #menu .item[aria-current="page"]{outline:2px solid var(--accent);outline-offset:-2px}
+[data-theme="loot"][data-layout="dock"] #menu{border-radius:8px 24px 8px 24px}
+
+@keyframes slide-in{from{transform:translateX(-100%)}}
+@keyframes slide-up{from{transform:translateY(110%)}}
+
+/* ---------- Settings: layout previews and reset ---------- */
+.mini{display:block;position:relative;background:var(--hover);border:1px solid var(--line)}
+.swatch.mini{padding:0}
+.mini i{position:absolute;border-radius:4px;background:var(--line);transition:all .25s ease}
+.mini i:first-child{background:var(--accent)}
+.mini-top i:first-child{left:8px;right:8px;top:8px;height:13px}
+.mini-top i+i{left:8px;right:8px;top:29px;bottom:8px}
+.mini-sidebar i:first-child{left:0;top:0;bottom:0;width:18px;border-radius:0}
+.mini-sidebar i+i{left:28px;right:8px;top:8px;bottom:8px}
+.theme-card:hover .mini-sidebar i:first-child{width:46px}
+.mini-taskbar i:first-child{left:0;right:0;bottom:0;height:17px;border-radius:0}
+.mini-taskbar i+i{left:8px;right:8px;top:8px;bottom:25px}
+.mini-dock i:first-child{left:24%;right:24%;bottom:7px;height:18px;border-radius:9px}
+.mini-dock i+i{left:8px;right:8px;top:8px;bottom:32px}
+.theme-card:hover .mini-dock i:first-child{left:18%;right:18%;height:23px}
+#settings h3{margin-top:20px}
+#settings h3:first-of-type{margin-top:6px}
+.reset{border-top:1px solid var(--line);margin-top:22px}
+.reset p{margin:0 0 10px}
+#ok.destroy{background:var(--bad);border-color:var(--bad);color:var(--card);box-shadow:none}
+.warning{margin:0 0 14px}
+
+/* ---------- graph controls ---------- */
+.chart-controls{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.chart-controls label{display:flex;align-items:center;gap:6px}
+.chart-controls select{padding:3px 8px;color:var(--text)}
+.legend .candle{display:inline-block;width:8px;height:12px;margin-right:6px;vertical-align:-1px;border:2px solid var(--good)}
+.legend .candle.down{border-color:var(--bad);background:var(--bad)}
+#chart-table{max-height:300px}
+
+@media (prefers-reduced-motion:reduce){body,#menu,#menu *,.mini i{transition:none !important;animation:none !important}}
+
+/* ---------- fingers need bigger targets than a mouse ---------- */
+@media (pointer:coarse){
+  button:not(.slot):not(.loot):not(.thumb),select,input:not([type=radio]):not([type=checkbox]){min-height:40px}
+  button.small{min-height:36px;padding:6px 11px}
+}

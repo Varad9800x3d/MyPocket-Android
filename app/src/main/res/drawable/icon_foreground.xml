@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A coin tucked into a jeans pocket, the same drawing as assets/icon.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.25"
+        android:scaleY="0.25"
+        android:translateX="22"
+        android:translateY="22.5">
+        <path
+            android:pathData="M90,84a70,70 0,1 0,140 0a70,70 0,1 0,-140 0z"
+            android:fillColor="#ffc23d"
+            android:strokeColor="#c4850a"
+            android:strokeWidth="10" />
+        <path
+            android:pathData="M114,84a46,46 0,1 0,92 0a46,46 0,1 0,-92 0z"
+            android:strokeColor="#c4850a"
+            android:strokeWidth="9" />
+        <path
+            android:pathData="M102,76a60,60 0,0 1,36 -48"
+            android:strokeColor="#fff0bd"
+            android:strokeWidth="10"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M20,104q0,-14 14,-14h188q14,0 14,14v74q0,13 -11,19l-86,48q-11,6 -22,0l-86,-48q-11,-6 -11,-19z"
+            android:fillColor="#1f6fca" />
+        <path
+            android:pathData="M20,104q0,-14 14,-14h188q14,0 14,14v22H20z"
+            android:fillColor="#14528f" />
+        <path
+            android:pathData="M41.0,146.0L41.0,163.0M41.0,178.0L55.8,186.3M68.9,193.7L83.7,202.0M96.8,209.4L111.6,217.7M124.6,225.1L128.0,227.0L139.5,220.5M152.5,213.2L167.3,204.8M180.4,197.5L195.2,189.1M208.3,181.8L215.0,178.0L215.0,168.7M215.0,153.7L215.0,146.0"
+            android:strokeColor="#ffd47a"
+            android:strokeWidth="8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M42.0,108.0L58.0,108.0M73.2,108.0L89.2,108.0M104.4,108.0L120.4,108.0M135.6,108.0L151.6,108.0M166.8,108.0L182.8,108.0M198.0,108.0L214.0,108.0"
+            android:strokeColor="#ffd47a"
+            android:strokeWidth="7"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>
